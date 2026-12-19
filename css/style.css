@@ -895,80 +895,42 @@ button { border: none; cursor: pointer; background: none; font-family: inherit; 
 
 .tl-wrap {
   position: relative;
-  min-height: 58rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  padding-left: 3.6rem;
 }
 
-/* Horizontal connecting line */
-.tl-line {
+/* Vertical connecting line */
+.tl-wrap::before {
+  content: '';
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 2px;
-  transform: translateY(-50%);
-  background: linear-gradient(90deg, transparent, var(--accent) 20%, var(--accent-2) 80%, transparent);
-  z-index: 1;
+  left: 0.6rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), var(--accent-2) 80%, transparent);
 }
 
-/* Dots on the line */
-.tl-dot {
+/* Cards */
+.tl-card {
+  position: relative;
+  padding: 2.4rem;
+}
+
+/* Dot on the line */
+.tl-card::before {
+  content: '';
   position: absolute;
-  top: 50%;
-  transform: translate(-50%, -50%);
+  left: -3.7rem;
+  top: 2.8rem;
   width: 1.4rem;
   height: 1.4rem;
   background: var(--accent);
   border-radius: 50%;
   border: 3px solid var(--bg);
   box-shadow: 0 0 0 2px var(--accent), 0 0 20px var(--accent-glow);
-  z-index: 3;
 }
-
-.tl-dot--l { left: 25%; }
-.tl-dot--r { left: 75%; }
-
-/* Vertical stems connecting dot to card */
-.tl-stem {
-  position: absolute;
-  width: 2px;
-  z-index: 2;
-}
-
-/* SRC stem: dot top edge going up */
-.tl-stem--l {
-  left: calc(25% - 1px);
-  bottom: calc(50% + 0.7rem);
-  height: 2.4rem;
-  background: linear-gradient(to top, var(--accent), rgba(99, 102, 241, 0.15));
-}
-
-/* Juara stem: dot bottom edge going down */
-.tl-stem--r {
-  left: calc(75% - 1px);
-  top: calc(50% + 0.7rem);
-  height: 2.4rem;
-  background: linear-gradient(to bottom, var(--accent), rgba(99, 102, 241, 0.15));
-}
-
-/* Cards */
-.tl-card {
-  position: absolute;
-  width: 44%;
-  padding: 2.4rem;
-}
-
-/* SRC card: above the line, left column */
-.tl-card--l {
-  left: 3%;
-  bottom: calc(50% + 3.1rem); /* 0.7rem dot-radius + 2.4rem stem */
-}
-
-/* Juara card: below the line, right column */
-.tl-card--r {
-  right: 3%;
-  top: calc(50% + 3.1rem);
-}
-
 /* Card internals */
 .tl-date {
   font-size: 1.2rem;
@@ -1035,25 +997,9 @@ button { border: none; cursor: pointer; background: none; font-family: inherit; 
   color: #a5b4fc;
 }
 
-/* Mobile: vertical stack */
 @media (max-width: 56em) {
-  .tl-wrap {
-    min-height: unset;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-
-  .tl-line,
-  .tl-dot,
-  .tl-stem {
-    display: none;
-  }
-
-  .tl-card {
-    position: static;
-    width: 100%;
-  }
+  .tl-wrap { padding-left: 2.6rem; }
+  .tl-card::before { left: -2.7rem; }
 }
 
 /* ================================================================
